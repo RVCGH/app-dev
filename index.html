@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dental Admin Dashboard</title>
+
+<link rel="stylesheet" href="index.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+<h2 class="logo">
+<i class="bi bi-hospital"></i>
+<span>Dental Admin</span>
+</h2>
+
+<button class="sidebar-toggle" onclick="toggleSidebar()">
+  <i class="bi bi-list"></i>
+</button>
+
+<ul class="menu">
+
+<li id="nav-home" class="active" onclick="showSection('home')">
+<i class="bi bi-speedometer2"></i>
+<span>Dashboard</span>
+</li>
+
+<li id="nav-services" onclick="showSection('services')">
+<i class="bi bi-tools"></i>
+<span>Services</span>
+</li>
+
+<li id="nav-appointments" onclick="showSection('appointments')">
+  <i class="bi bi-calendar-event"></i>
+  <span>Appointments</span>
+</li>
+
+<li id="nav-dentists" onclick="showSection('dentists')">
+<i class="bi bi-person-badge"></i>
+<span>Dentists</span>
+</li>
+
+<li id="nav-patients" onclick="showSection('patients')">
+<i class="bi bi-people"></i>
+<span>Patients</span>
+</li>
+
+<li id="nav-account" onclick="showSection('account')">
+  <i class="bi bi-person-circle"></i>
+  <span>Account</span>
+</li>
+
+<li id="nav-settings" onclick="showSection('settings')">
+<i class="bi bi-gear"></i>
+<span>Settings</span>
+</li>
+
+</ul>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main" id="main">
+
+<!-- DASHBOARD -->
+<section id="home" class="content active">
+
+  <!-- 🔥 HEADER WITH BELL + ACCOUNT -->
+  <div class="topbar">
+
+  <!-- LEFT -->
+  <div class="topbar-left">
+    <h1>Dashboard</h1>
+    <p>Welcome back, Admin 👋</p>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="topbar-right">
+
+    <!-- 🔔 NOTIFICATIONS -->
+ <!-- 🔔 NOTIFICATIONS -->
+<div class="notif-wrapper" id="notifBell">
+  <i class="bi bi-bell"></i>
+  <span class="notif-badge">9</span>
+
+  <div class="notif-panel" id="notifPanel">
+    <h3>Notifications</h3>
+
+    <!-- 🔥 SCROLLABLE NOTIFICATIONS -->
+    <div class="notif-items">
+
+      <div class="notif-item">
+        <strong>New Appointment</strong>
+        <p>Juan Dela Cruz booked Cleaning</p>
+        <span>Just now</span>
+      </div>
+
+      <div class="notif-item">
+        <strong>New Appointment</strong>
+        <p>Juan Dela Cruz booked Cleaning</p>
+        <span>Just now</span>
+      </div>
+
+      <div class="notif-item">
+        <strong>Pending Approval</strong>
+        <p>5 appointments waiting for approval</p>
+        <span>2 mins ago</span>
+      </div>
+
+      <div class="notif-item">
+        <strong>New Patient</strong>
+        <p>Maria Santos registered</p>
+        <span>10 mins ago</span>
+      </div>
+
+      <div class="notif-item">
+        <strong>Appointment Approved</strong>
+        <p>Pedro Reyes appointment approved</p>
+        <span>20 mins ago</span>
+      </div>
+
+      <div class="notif-item">
+        <strong>Appointment Cancelled</strong>
+        <p>Mark Villanueva cancelled appointment</p>
+        <span>1 hour ago</span>
+      </div>
+
+      <div class="notif-item">
+        <strong>Reminder</strong>
+        <p>Upcoming appointment at 2:00 PM</p>
+        <span>Today</span>
+      </div>
+
+      <div class="notif-item">
+        <strong>New Inquiry</strong>
+        <p>Patient asked about braces pricing</p>
+        <span>Today</span>
+      </div>
+
+      <div class="notif-item">
+        <strong>System Update</strong>
+        <p>Dashboard updated successfully</p>
+        <span>Yesterday</span>
+      </div>
+
+    </div>
+
+    <!-- ✅ ALWAYS VISIBLE -->
+    <div class="notif-footer">
+      <button onclick="openNotifModal()">See All</button>
+    </div>
+
+  </div>
+</div>
+    
+
+    <!-- DIVIDER -->
+    <div class="divider"></div>
+
+    <!-- 👤 PROFILE -->
+    <div class="profile-wrapper" id="accountIcon">
+      <img src="https://i.pravatar.cc/40" alt="profile">
+      <div class="profile-info">
+        <strong>Admin</strong>
+        <span>Administrator</span>
+      </div>
+
+      <div class="account-panel" id="accountPanel">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- CARDS -->
+  <div class="cards">
+    <div class="card blue">
+      <i class="bi bi-calendar-check"></i>
+      <div>
+        <h3>39</h3>
+        <p>Total Appointments</p>
+      </div>
+    </div>
+
+    <div class="card green">
+      <i class="bi bi-hourglass-split"></i>
+      <div>
+        <h3>12</h3>
+        <p>Pending</p>
+      </div>
+    </div>
+
+    <div class="card purple">
+      <i class="bi bi-check-circle"></i>
+      <div>
+        <h3>27</h3>
+        <p>Approved</p>
+      </div>
+    </div>
+
+    <div class="card orange">
+      <i class="bi bi-cash"></i>
+      <div>
+        <h3>₱180,000</h3>
+        <p>Revenue</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD GRID -->
+  <div class="dashboard-grid">
+
+    <!-- LEFT -->
+    <div class="left-panel">
+      <div class="panel">
+        <h2><i class="bi bi-clock-history"></i> Recent Appointments</h2>
+        <table>
+          <tr>
+            <th>Patient</th>
+            <th>Dentist</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+          <tr>
+            <td>Juan Dela Cruz</td>
+            <td>Dr. Santos</td>
+            <td>March 25</td>
+            <td><span class="status pending">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Maria Reyes</td>
+            <td>Dr. Cruz</td>
+            <td>March 26</td>
+            <td><span class="status approved">Approved</span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-panel">
+      <div class="panel">
+        <h2><i class="bi bi-calendar-event"></i> Today’s Schedule</h2>
+        <p>9:00 AM - Juan Dela Cruz (Cleaning)</p>
+        <p>10:30 AM - Maria Santos (Braces)</p>
+      </div>
+
+      <div class="panel alert-box">
+        <h2><i class="bi bi-bell"></i> Alerts</h2>
+        <p>⚠️ 5 pending appointments need approval</p>
+        <p>💬 2 new patient inquiries</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<!-- SERVICES -->
+<section id="services" class="content">
+
+<h1>Services Management</h1>
+
+<button class="btn add" onclick="prepareAddService()">
+<i class="bi bi-plus"></i>
+Add Service
+</button>
+
+<!-- ADD THIS BUTTON under Add Service -->
+<button class="btn edit" onclick="openRestoreModal('service')">
+  <i class="bi bi-arrow-counterclockwise"></i>
+  Restore
+</button>
+
+<table>
+
+<thead>
+<tr>
+<th>Service</th>
+<th>Price</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="serviceTable">
+
+<tr>
+<td>Consultation</td>
+<td>₱500</td>
+<td>
+<button class="btn edit" onclick="editService(this)">
+<i class="bi bi-pencil"></i>
+</button>
+<button class="btn delete" onclick="deleteRow(this)">
+<i class="bi bi-trash"></i>
+</button>
+</td>
+</tr>
+
+<tr>
+<td>Oral Prophylaxis (Teeth Cleaning)</td>
+<td>₱1,000</td>
+<td>
+<button class="btn edit" onclick="editService(this)">
+<i class="bi bi-pencil"></i>
+</button>
+<button class="btn delete" onclick="deleteRow(this)">
+<i class="bi bi-trash"></i>
+</button>
+</td>
+</tr>
+
+<tr>
+<td>Tooth Extraction</td>
+<td>₱1,000</td>
+<td>
+<button class="btn edit" onclick="editService(this)">
+<i class="bi bi-pencil"></i>
+</button>
+<button class="btn delete" onclick="deleteRow(this)">
+<i class="bi bi-trash"></i>
+</button>
+</td>
+</tr>
+
+<tr>
+<td>Teeth Whitening</td>
+<td>₱3,000</td>
+<td>
+<button class="btn edit" onclick="editService(this)">
+<i class="bi bi-pencil"></i>
+</button>
+<button class="btn delete" onclick="deleteRow(this)">
+<i class="bi bi-trash"></i>
+</button>
+</td>
+</tr>
+
+<tr>
+<td>Dental Fillings</td>
+<td>₱800</td>
+<td>
+<button class="btn edit" onclick="editService(this)">
+<i class="bi bi-pencil"></i>
+</button>
+<button class="btn delete" onclick="deleteRow(this)">
+<i class="bi bi-trash"></i>
+</button>
+</td>
+</tr>
+
+<tr>
+<td>Root Canal Treatment</td>
+<td>₱6,000</td>
+<td>
+<button class="btn edit" onclick="editService(this)">
+<i class="bi bi-pencil"></i>
+</button>
+<button class="btn delete" onclick="deleteRow(this)">
+<i class="bi bi-trash"></i>
+</button>
+</td>
+</tr>
+
+<tr>
+<td>Orthodontic Treatment (Braces)</td>
+<td>₱60,000</td>
+<td>
+<button class="btn edit" onclick="editService(this)">
+<i class="bi bi-pencil"></i>
+</button>
+<button class="btn delete" onclick="deleteRow(this)">
+<i class="bi bi-trash"></i>
+</button>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+
+
+<!-- DENTISTS -->
+<section id="dentists" class="content">
+
+<h1>Dentists</h1>
+
+<button class="btn add" onclick="openAddDentistModal()">Add Dentist</button>
+
+<button class="btn edit" onclick="openRestoreModal('dentist')">
+  <i class="bi bi-arrow-counterclockwise"></i>
+  Restore
+</button>
+
+<div class="top-controls">
+  <input type="text" id="dentistSearch" placeholder="Search dentist..." onkeyup="searchDentists()">
+
+  <select onchange="sortDentists(this.value)">
+    <option value="">Sort</option>
+    <option value="name">Name (A-Z)</option>
+    <option value="specialty">Specialty</option>
+  </select>
+</div>
+
+<div class="dentist-grid" id="dentistList">
+
+<div class="dentist-card"
+  data-name="Dr. Imelda G. Mappala"
+  data-specialty="General Dentist"
+  data-schedule="Monday 9:00AM - 5:00PM"
+  data-contact="09123456789">
+
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleMenu(this)"></i>
+    <div class="dropdown">
+      <button onclick="openEditDentist(this)">Edit</button>
+      <button onclick="deleteCard(this)">Archive</button>
+    </div>
+  </div>
+
+  <i class="bi bi-person-circle"></i>
+  <h3>Dr. Imelda G. Mappala</h3>
+  <p>General Dentist</p>
+  <button class="btn view" onclick="viewDentist(this)">View Info</button>
+</div>
+
+<div class="dentist-card"
+  data-name="Dr. Daniel Santos"
+  data-specialty="Orthodontist"
+  data-schedule="Tuesday | 10:00AM - 6:00PM"
+  data-contact="09987654321">
+
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleMenu(this)"></i>
+    <div class="dropdown">
+      <button onclick="openEditDentist(this)">Edit</button>
+      <button onclick="deleteCard(this)">Archive</button>
+    </div>
+  </div>
+
+  <i class="bi bi-person-circle"></i>
+  <h3>Dr. Daniel Santos</h3>
+  <p>Orthodontist</p>
+  <button class="btn view" onclick="viewDentist(this)">View Info</button>
+</div>
+
+<div class="dentist-card"
+data-name="Dr. Maria Reyes"
+data-specialty="Pediatric Dentist"
+data-schedule="Wednesday | 9:00AM - 1:00PM"
+data-contact="09112223333">
+
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleMenu(this)"></i>
+    <div class="dropdown">
+      <button onclick="openEditDentist(this)">Edit</button>
+      <button onclick="deleteCard(this)">Archive</button>      
+    </div>
+  </div>
+
+  <i class="bi bi-person-circle"></i>
+  <h3>Dr. Maria Reyes</h3>
+  <p>Pediatric Dentist</p>
+  <button class="btn view" onclick="viewDentist(this)">View Info</button>
+</div>
+
+<div class="dentist-card"
+data-name="Dr. Carlo Mendoza"
+data-specialty="Prosthodontist"
+data-schedule="Friday | 9:00AM - 3:00PM"
+data-contact="09223334444">
+
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleMenu(this)"></i>
+    <div class="dropdown">
+      <button onclick="openEditDentist(this)">Edit</button>
+      <button onclick="deleteCard(this)">Archive</button>
+    </div>
+  </div>
+
+  <i class="bi bi-person-circle"></i>
+  <h3>Dr. Carlo Mendoza</h3>
+  <p>Prosthodontist</p>
+  <button class="btn view" onclick="viewDentist(this)">View Info</button>
+</div>
+
+<div class="dentist-card"
+data-name="Dr. Angela Cruz"
+data-specialty="Endodontist"
+data-schedule="Thursday | 9:00AM - 5:00PM"
+data-contact="09334445555">
+
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleMenu(this)"></i>
+    <div class="dropdown">
+      <button onclick="openEditDentist(this)">Edit</button>
+      <button onclick="deleteCard(this)">Archive</button>
+    </div>
+  </div>
+
+  <i class="bi bi-person-circle"></i>
+  <h3>Dr. Angela Cruz</h3>
+  <p>Endodontist</p>
+  <button class="btn view" onclick="viewDentist(this)">View Info</button>
+</div>
+
+<div class="dentist-card"
+data-name="Dr. Mark Villanueva"
+data-specialty="Oral Surgeon"
+data-schedule="Saturday | 9:00AM - 5:00PM"
+data-contact="09445556666">
+
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleMenu(this)"></i>
+    <div class="dropdown">
+      <button onclick="openEditDentist(this)">Edit</button>
+      <button onclick="deleteCard(this)">Archive</button>
+    </div>
+  </div>
+
+  <i class="bi bi-person-circle"></i>
+  <h3>Dr. Mark Villanueva</h3>
+  <p>Oral Surgeon</p>
+  <button class="btn view" onclick="viewDentist(this)">View Info</button>
+</div>
+
+</div>
+
+</section>
+<!--LIST OF PATIENTS-->
+
+<section id="patients" class="content">
+
+<h1>Patients</h1>
+
+<button class="btn add" onclick="openAddPatientModal()">Add Patient</button>
+
+<button class="btn edit" onclick="openRestoreModal('patient')">
+  <i class="bi bi-arrow-counterclockwise"></i>
+  Restore
+</button>
+
+<div class="top-controls">
+  <input type="text" id="patientSearch" placeholder="Search patient..." onkeyup="searchPatients()">
+
+  <select onchange="sortPatients(this.value)">
+    <option value="">Sort</option>
+    <option value="name">Name (A-Z)</option>
+    <option value="age">Age</option>
+  </select>
+</div>
+<div class="patient-grid">
+
+<!-- JUAN -->
+<div class="patient-card"
+  data-name="Juan Dela Cruz"
+  data-age="30"
+  data-gender="Male"
+  data-condition="Tooth Decay"
+  data-address="Quezon City"
+  data-contact="09123456789">
+
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleMenu(this)"></i>
+    <div class="dropdown">
+      <button onclick="openEditPatient(this)">Edit</button>
+      <button onclick="deleteCard(this)">Archive</button>
+    </div>
+  </div>
+
+  <i class="bi bi-person"></i>
+  <h3>Juan Dela Cruz</h3>
+  <p>Male, 30 yrs old</p>
+  <button class="btn view" onclick="viewPatient(this)">View Info</button>
+</div>
+
+<!-- MARIA -->
+<div class="patient-card"
+  data-name="Maria Santos"
+  data-age="25"
+  data-gender="Female"
+  data-condition="Braces Adjustment"
+  data-address="Manila"
+  data-contact="09987654321">
+
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleMenu(this)"></i>
+    <div class="dropdown">
+      <button onclick="openEditPatient(this)">Edit</button>
+      <button onclick="deleteCard(this)">Archive</button>
+    </div>
+  </div>
+
+  <i class="bi bi-person"></i>
+  <h3>Maria Santos</h3>
+  <p>Female, 25 yrs old</p>
+  <button class="btn view" onclick="viewPatient(this)">View Info</button>
+</div>
+
+<!-- PEDRO -->
+<div class="patient-card"
+  data-name="Pedro Reyes"
+  data-age="10"
+  data-gender="Male"
+  data-condition="Routine Checkup"
+  data-address="Quezon City"
+  data-contact="09112223333">
+
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleMenu(this)"></i>
+    <div class="dropdown">
+      <button onclick="openEditPatient(this)">Edit</button>
+      <button onclick="deleteCard(this)">Archive</button>
+    </div>
+  </div>
+
+  <i class="bi bi-person"></i>
+  <h3>Pedro Reyes</h3>
+  <p>Male, 10 yrs old</p>
+  <button class="btn view" onclick="viewPatient(this)">View Info</button>
+</div>
+
+</div>
+</section>
+
+<section id="appointments" class="content">
+
+<!-- APPOINTMENTS -->
+<h1>Appointments</h1>
+
+<button class="btn add" onclick="openAppointmentModal()">
+  <i class="bi bi-calendar-plus"></i>
+  Add Appointment
+</button>
+
+<!-- RESTORE BUTTON -->
+<button class="btn view" onclick="openRestoreModal('appointment')">
+  View Archived Appointments
+</button>
+
+<table>
+<thead>
+<tr>
+<th>Patient</th>
+<th>Dentist</th>
+<th>Service</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th></th> <!-- actions -->
+</tr>
+</thead>
+
+<tbody id="appointmentTable">
+
+<tr>
+<td>Juan Dela Cruz</td>
+<td>Dr. Daniel Santos</td>
+<td>Cleaning</td>
+<td>March 25, 2026</td>
+<td>10:00 AM</td>
+<td><span class="status pending">Pending</span></td>
+<td class="action-cell">
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleDropdown(this)"></i>
+
+    <div class="dropdown">
+      <button onclick="editAppointment(this)">Edit</button>
+      <button onclick="deleteAppointment(this)">Delete</button>
+    </div>
+  </div>
+</td>
+</tr>
+
+<tr>
+<td>Maria Santos</td>
+<td>Dr. Maria Reyes</td>
+<td>Braces</td>
+<td>March 26, 2026</td>
+<td>2:00 PM</td>
+<td><span class="status approved">Approved</span></td>
+<td class="action-cell">
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleDropdown(this)"></i>
+
+    <div class="dropdown">
+      <button onclick="editAppointment(this)">Edit</button>
+      <button onclick="deleteAppointment(this)">Delete</button>
+    </div>
+  </div>
+</td>
+</tr>
+
+<tr>
+<td>Pedro Reyes</td>
+<td>Dr. Imelda Mappala</td>
+<td>Checkup</td>
+<td>March 27, 2026</td>
+<td>9:00 AM</td>
+<td><span class="status rejected">Rejected</span></td>
+<td class="action-cell">
+  <div class="card-menu">
+    <i class="bi bi-three-dots-vertical" onclick="toggleDropdown(this)"></i>
+
+    <div class="dropdown">
+      <button onclick="editAppointment(this)">Edit</button>
+      <button onclick="deleteAppointment(this)">Delete</button>
+    </div>
+  </div>
+</td>
+</tr>
+
+</tbody>
+</table>
+
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="content">
+
+<h1>Settings</h1>
+
+<div class="settings-grid">
+
+  <!-- CLINIC INFO -->
+  <div class="settings-box">
+    <h3>Clinic Information</h3>
+
+    <label>Clinic Name</label>
+    <input type="text" value="Ganal-Mappala Dental Clinic">
+
+    <label>Phone Number</label>
+    <input type="text" value="09228724320">
+
+    <label>Email</label>
+    <input type="email" value="clinic@email.com">
+
+    <label>Clinic Address</label>
+    <input type="text" value="Quezon City, Philippines">
+
+    <button class="btn save">Save Changes</button>
+  </div>
+
+  
+  <!-- SCHEDULE -->
+  <div class="settings-box">
+    <h3>Clinic Schedule</h3>
+
+    <label>Opening Time</label>
+    <input type="time" value="09:00">
+
+    <label>Closing Time</label>
+    <input type="time" value="18:00">
+
+    <label>Working Days</label>
+    <select>
+      <option>Monday - Friday</option>
+      <option>Monday - Saturday</option>
+      <option>Monday - Sunday</option>
+    </select>
+
+    <button class="btn save">Save Schedule</button>
+  </div>
+
+<!-- APPEARANCE -->
+<div class="settings-box appearance-box">
+  <div class="settings-header">
+    <h3>Appearance</h3>
+    <span class="settings-desc">Customize how your dashboard looks</span>
+  </div>
+
+<div class="settings-row">
+  <div class="settings-info">
+    <label>Dark Mode</label>
+    <p>Switch between light and dark theme</p>
+  </div>
+
+  <!-- SUN / MOON SWITCH -->
+  <div class="dark-mode-toggle" id="darkModeToggle">
+    <i class="bi bi-sun-fill light-icon"></i>
+    <i class="bi bi-moon-fill dark-icon"></i>
+    <div class="thumb"></div> <!-- Moving thumb -->
+  </div>
+</div>
+
+</section>
+
+<!-- ================= MODALS (CLEAN FIXED) ================= -->
+
+<!-- VIEW PATIENT -->
+<div id="patientModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closePatientModal()">&times;</span>
+    <h2>Patient Information</h2>
+    <p><strong>Name:</strong> <span id="p_name"></span></p>
+    <p><strong>Age:</strong> <span id="p_age"></span></p>
+    <p><strong>Gender:</strong> <span id="p_gender"></span></p>
+    <p><strong>Condition:</strong> <span id="p_condition"></span></p>
+    <p><strong>Address:</strong> <span id="p_address"></span></p>
+    <p><strong>Contact:</strong> <span id="p_contact"></span></p>
+  </div>
+</div>
+
+<!-- VIEW DENTIST -->
+<div id="dentistModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeDentistModal()">&times;</span>
+    <h2>Dentist Information</h2>
+    <p><strong>Name:</strong> <span id="d_name"></span></p>
+    <p><strong>Specialty:</strong> <span id="d_specialty"></span></p>
+    <h3 class="section-title">Schedule</h3>
+    <div id="d_schedule" class="schedule-view"></div>
+    <p><strong>Contact:</strong> <span id="d_contact"></span></p>
+  </div>
+</div>
+
+
+
+<!-- ADD PATIENT -->
+<div id="addPatientModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeAddPatientModal()">&times;</span>
+    <h2>Add Patient</h2>
+  <input id="p_name_input" placeholder="Name">
+
+  <input id="p_age_input" placeholder="Age" type="number">
+
+  <select id="p_gender_input">
+    <option value="" disabled selected>Select Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+  </select>
+
+  <select id="p_condition_input">
+    <option value="" disabled selected>Select Condition</option>
+    <option>Tooth Decay</option>
+    <option>Braces Adjustment</option>
+    <option>Routine Checkup</option>
+    <option>Gum Disease</option>
+    <option>Tooth Sensitivity</option>
+</select>
+
+<input id="p_address_input" placeholder="Address">
+
+<input id="p_contact_input" placeholder="Contact Number (11 digits)" maxlength="11">
+    <button class="btn add" onclick="addPatient()">Save</button>
+  </div>
+</div>
+
+<!-- ADD DENTIST -->
+<div id="addDentistModal" class="modal">
+  <div class="modal-content">
+
+    <span class="close" onclick="closeAddDentistModal()">&times;</span>
+
+    <h2>Add Dentist</h2>
+
+    <!-- NAME -->
+    <input type="text" id="d_name_input" placeholder="Full Name">
+
+    <!-- SPECIALTY -->
+    <select id="d_specialty_input">
+      <option value="" disabled selected>Select Specialty</option>
+      <option>General Dentist</option>
+      <option>Orthodontist</option>
+      <option>Pediatric Dentist</option>
+      <option>Prosthodontist</option>
+      <option>Endodontist</option>
+      <option>Oral Surgeon</option>
+    </select>
+
+    <!-- CONTACT -->
+    <input type="text" id="d_contact_input" placeholder="Contact Number">
+
+    <h3 class="schedule-title">Schedule</h3>
+
+    <!-- SAME ROW STYLE -->
+    <div class="schedule-row">
+      <select id="d_day">
+        <option value="">Select Day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+      </select>
+
+      <input type="time" id="d_start_time">
+      <input type="time" id="d_end_time">
+    </div>
+
+    <!-- SAME BUTTON STYLE -->
+    <button class="add-schedule-btn" onclick="addSchedule()">
+      ➕ Add Schedule
+    </button>
+
+    <!-- SAME LIST STYLE -->
+    <div id="scheduleList"></div>
+
+    <button class="btn save" onclick="addDentist()">
+      Save Dentist
+    </button>
+    <small id="scheduleError" style="color:red; display:none; margin-top:5px;"></small>
+
+  </div>
+</div>
+
+    
+
+
+<!-- EDIT PATIENT -->
+
+<div id="editPatientModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeEditPatientModal()">&times;</span>
+    <h2>Edit Patient</h2>
+
+    <input id="edit_p_name" placeholder="Name">
+    <input id="edit_p_age" type="number" placeholder="Age">
+
+    <select id="edit_p_gender">
+      <option>Male</option>
+      <option>Female</option>
+    </select>
+
+    <input id="edit_p_condition" placeholder="Condition">
+    <input id="edit_p_address" placeholder="Address">
+    <input id="edit_p_contact" placeholder="Contact">
+
+    <button class="btn add" onclick="savePatientEdit()">Save Changes</button>
+  </div>
+</div>
+
+<!-- EDIT DENTIST -->
+<!-- EDIT DENTIST -->
+<div id="editDentistModal" class="modal">
+  <div class="modal-content">
+
+    <span class="close" onclick="closeEditDentistModal()">&times;</span>
+
+    <h2>Edit Dentist</h2>
+
+    <!-- NAME -->
+    <input type="text" id="edit_d_name_input" placeholder="Full Name">
+
+    <!-- SPECIALTY -->
+    <select id="edit_d_specialty_input">
+      <option value="" disabled>Select Specialty</option>
+      <option value="General Dentist">General Dentist</option>
+      <option value="Orthodontist">Orthodontist</option>
+      <option value="Pediatric Dentist">Pediatric Dentist</option>
+      <option value="Prosthodontist">Prosthodontist</option>
+      <option value="Endodontist">Endodontist</option>
+      <option value="Oral Surgeon">Oral Surgeon</option>
+    </select>
+
+    <!-- CONTACT -->
+    <input type="text" id="edit_d_contact_input" placeholder="Contact Number">
+
+    <h3 class="schedule-title">Schedule</h3>
+
+    <div class="schedule-row">
+    <select id="edit_d_day">
+        <option value="">Select Day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+    </select>
+
+    <input type="time" id="edit_d_start_time">
+    <input type="time" id="edit_d_end_time">
+    </div>
+
+    <!-- ✅ ERROR goes here -->
+    <div id="editScheduleError" class="error-text"></div>
+
+    <button class="add-schedule-btn" onclick="editAddSchedule()">
+      ➕ Add Schedule
+    </button>
+
+    <div id="editScheduleList"></div>
+
+    <!-- ✅ SAVE BUTTON (NOW CORRECTLY INSIDE) -->
+    <button class="btn save" onclick="saveEditedDentist()">
+      Save Changes
+    </button>
+
+  </div>
+</div>
+
+<!-- ADD SERVICE -->
+<div id="serviceModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeServiceModal()">&times;</span>
+    <h2>Add Service</h2>
+    <input type="text" id="serviceName" placeholder="Name">
+    <input type="number" id="servicePrice" placeholder="Price">
+    <button class="btn add" onclick="addService()">Save</button>
+  </div>
+</div>
+
+<!-- RESTORE MODAL -->
+<div id="appointmentRestoreModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeAppointmentRestoreModal()">&times;</span>
+    <h2>Deleted Appointments</h2>
+    <div id="appointmentRestoreList"></div>
+  </div>
+</div>
+
+<!-- ADD APPOINTMENT -->
+<div id="appointmentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeAppointmentModal()">&times;</span>
+    <h2>Add Appointment</h2>
+    <input type="text" id="a_patient" placeholder="Patient">
+    <select id="a_dentist">
+      <option value="" disabled selected>Select Dentist</option>
+    </select>
+   <select id="a_service">
+        <option value="" disabled selected>Select Service</option>
+
+        <option>Enhanced Infection Control</option>
+        <option>Consultation</option>
+        <option>Oral Prophylaxis</option>
+        <option>Restorative Treatment (per surface)</option>
+        <option>Tooth Extraction</option>
+        <option>Odontectomy</option>
+        <option>Root Canal Treatment (per canal)</option>
+        <option>Complete Denture (U and L arch)</option>
+        <option>Removable Partial Denture (Stayplate)</option>
+        <option>Removable Partial Denture (Casted)</option>
+        <option>Flexible Denture</option>
+        <option>Crowns and Bridges (per unit PFMC)</option>
+        <option>Orthodontic Treatment</option>
+        <option>Retainers (per arch)</option>
+        <option>Mouth Guard</option>
+        <option>Whitening</option>
+        <option>Periapical X-Ray</option>
+        <option>Panoramic X-Ray</option>
+
+    </select>
+    <input type="date" id="a_date">
+    <input type="time" id="a_time">
+    <button class="btn add" onclick="addAppointment()">Save</button>
+  </div>
+</div>
+
+<!-- EDIT APPOINTMENT -->
+<div id="editAppointmentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeEditModal()">&times;</span>
+
+    <h2>Edit Appointment</h2>
+
+    <input type="text" id="editPatient" placeholder="Patient Name">
+    <select id="editDentist">
+      <option disabled selected>Select Dentist</option>
+    </select>
+
+    <select id="editService">
+      <option disabled selected>Select Service</option>
+    </select>
+    <input type="date" id="editDate">
+    <input type="time" id="editTime">
+
+    <button class="btn add" onclick="saveAppointment()">
+      Save Changes
+    </button>
+  </div>
+</div>
+
+<div id="restoreModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeRestoreModal()">&times;</span>
+    <h2>Restore Deleted Items</h2>
+    <div id="restoreList"></div>
+  </div>
+</div>
+
+
+<!-- ACCOUNT SECTION -->
+<section id="account" class="content">
+
+<h1>Account Management</h1>
+
+<div class="account-grid">
+
+  <!-- ADMIN ACCOUNT -->
+  <div class="account-box">
+    <h3><i class="bi bi-shield-lock"></i> Admin Account</h3>
+
+    <label>Username</label>
+    <input type="text" value="admin">
+
+    <label>Email</label>
+    <input type="email" value="admin@email.com">
+
+    <input type="hidden" id="adminStoredPassword" value="123456">
+
+    <label>New Password</label>
+    <input type="password" placeholder="Enter new password">
+
+    <label>Confirm Password</label>
+    <input type="password" placeholder="Confirm password">
+
+    <!-- ✅ Success Message -->
+    <p id="adminMessage" class="form-message"></p>
+
+    <button onclick="updateAdmin()" class="btn save">Update Admin</button>
+    </div>
+
+  <!-- CREATE DENTIST ACCOUNT -->
+  <div class="account-box">
+    <h3><i class="bi bi-person-plus"></i> Create Dentist Account</h3>
+
+    <label>Full Name</label>
+    <input type="text" placeholder="Enter dentist name">
+
+    <label>Email</label>
+    <input type="email" placeholder="Enter email">
+
+    <label>Username</label>
+    <input type="text" placeholder="Create username">
+
+    <label>Password</label>
+    <input type="password" placeholder="Create password">
+
+    <button class="btn add" onclick="createDentist()">Create Account</button>
+  </div>
+
+</div>
+
+
+<!-- DENTIST ACCOUNTS LIST -->
+<div class="account-box full">
+  <h3><i class="bi bi-people"></i> Dentist Accounts</h3>
+
+  <table class="account-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Username</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody id="dentistTable">
+      <!-- Example existing -->
+      <tr>
+        <td>Dr. Juan Dela Cruz</td>
+        <td>juan@email.com</td>
+        <td>drjuan</td>
+        <td style="display:none;">123456</td>
+        <td>
+          <button class="btn edit" onclick="editAccount(this)">Edit</button>
+          <button class="btn delete" onclick="deleteDentist(this)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- EDIT DENTIST ACCOUNT MODAL -->
+
+<!-- ✅ EDIT DENTIST ACCOUNT MODAL (FIXED) -->
+<div id="editAccountModal" class="modal">
+  <div class="modal-content">
+
+    <h3>Edit Dentist Account</h3>
+
+    <label>Full Name</label>
+    <input type="text" id="editName">
+
+    <label>Email</label>
+    <input type="email" id="editEmail">
+
+    <label>Username</label>
+    <input type="text" id="editUsername">
+
+    <!-- ✅ CURRENT PASSWORD (DISPLAY ONLY) -->
+    <label>Current Password</label>
+    <input type="text" id="currentPassword" readonly>
+
+    <!-- ✅ NEW PASSWORD -->
+    <label>New Password</label>
+    <input type="password" id="editPassword">
+
+    <!-- ✅ CONFIRM PASSWORD -->
+    <label>Confirm New Password</label>
+    <input type="password" id="confirmPassword">
+
+    <div class="modal-actions">
+      <button class="btn save" onclick="saveDentist()">Save Changes</button>
+      <button class="btn cancel" onclick="closeAccountModal()">Cancel</button>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CONFIRM DELETE MODAL -->
+<div id="deleteConfirmModal" class="modal">
+  <div class="modal-content delete-modal">
+    <span class="close" onclick="closeDeleteModal()">&times;</span>
+
+    <h2>⚠️ Delete Permanently</h2>
+    <p id="deleteMessage">
+      Are you sure you want to permanently delete this item?
+    </p>
+
+    <div class="delete-actions">
+      <button class="btn cancel" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn danger" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+<!-- 🔥 SEE ALL MODAL -->
+<div class="notif-modal" id="notifModal">
+  <div class="notif-modal-content">
+
+    <div class="notif-modal-header">
+      <h2>All Notifications</h2>
+      <span class="close-btn" onclick="closeNotifModal()">&times;</span>
+    </div>
+
+    <div class="notif-modal-body" id="allNotifContainer">
+      <!-- Notifications will be copied here -->
+    </div>
+
+  </div>
+</div>
+
+<script src="index.js"></script>
+
+</body>
+</html>
